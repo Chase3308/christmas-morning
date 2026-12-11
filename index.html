@@ -68,8 +68,12 @@
 
 <section id="tracklist" class="section player-section">
   <div class="section-head">
-    <p class="eyebrow">The Record &nbsp;&bull;&nbsp; 320 kbps Stereo</p>
-    <h2>Listen on Vinyl</h2>
+    <p class="eyebrow" id="modeEyebrow">The Record &nbsp;&bull;&nbsp; 320 kbps Stereo</p>
+    <h2 id="modeHeading">Listen on Vinyl</h2>
+    <div class="mode-toggle" role="group" aria-label="Listening mode">
+      <button type="button" class="mode-btn on" data-mode="record" aria-pressed="true">Record</button>
+      <button type="button" class="mode-btn" data-mode="film" aria-pressed="false">Film</button>
+    </div>
   </div>
 
   <div class="player" id="player">
@@ -87,6 +91,10 @@
             <div class="dlabel alt"><span class="dl-brand">Christmas Morning</span><span class="dl-side">Side B</span><span class="dl-cat">LP X26MAS</span><i class="dspindle"></i></div>
           </div>
         </div>
+      </div>
+      <div class="film-stage" id="filmStage" hidden>
+        <video id="film" playsinline preload="metadata"></video>
+        <p class="film-msg" id="filmMsg" hidden>Studio film loading soon &mdash; switch to Record to listen</p>
       </div>
       <button class="flip-btn" id="flipBtn" type="button">Flip Record &rarr; Side B</button>
     </div>

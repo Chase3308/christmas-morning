@@ -293,3 +293,20 @@ footer p:last-child{font-family:var(--sans);font-size:.74rem;letter-spacing:.14e
 
 .hero-avail{font-size:1.05rem;margin-top:16px;opacity:.8}
 .hero-avail a{color:var(--crimson)}
+
+/* Record | Film toggle */
+.mode-toggle{display:inline-flex;margin-top:22px;border:1.5px solid var(--crimson);border-radius:99px;padding:3px;background:var(--cream);gap:2px}
+.mode-btn{font-family:var(--sans);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;background:transparent;color:var(--crimson);border:0;border-radius:99px;padding:10px 26px;cursor:pointer;transition:.25s}
+.mode-btn:hover{background:rgba(114,17,20,.08)}
+.mode-btn.on{background:var(--crimson);color:var(--cream);box-shadow:0 0 0 1px var(--gold) inset}
+.mode-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.section-head .mode-toggle{display:inline-flex}
+.film-stage{position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);border:3px solid var(--crimson);outline:1px solid var(--gold);outline-offset:-9px;box-shadow:0 24px 50px -20px rgba(26,24,22,.7);overflow:hidden}
+.film-stage[hidden]{display:none}
+.film-stage video{display:block;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+.film-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;margin:0;background:rgba(26,24,22,.88);color:var(--cream);font-family:var(--display);font-style:italic;font-size:clamp(1rem,2.4vw,1.4rem)}
+.film-msg[hidden]{display:none}
+.player.film-mode{grid-template-columns:1fr}
+.player.film-mode .deck{width:100%}
+.player.film-mode .deck-scene{display:none}
+.player.film-mode .film-stage{max-width:960px}
