@@ -69,19 +69,75 @@
   </div>
 </div>
 
-<section id="tracklist" class="section tracklist">
+<section id="tracklist" class="section player-section">
   <div class="section-head">
-    <p class="eyebrow">The Record</p>
-    <h2>Tracklist</h2>
+    <p class="eyebrow">The Record &nbsp;&bull;&nbsp; 320 kbps Stereo</p>
+    <h2>Listen on Vinyl</h2>
   </div>
-  <ol class="tracks">
-    <li><span class="n">01</span><span class="t"><b>Christmas Day In the Morning</b><i>(I Saw Three Ships)</i></span></li>
-    <li><span class="n">02</span><span class="t"><b>Wexford Carol</b><i>(Good People)</i></span></li>
-    <li><span class="n">03</span><span class="t"><b>Welcome to Our World</b></span></li>
-    <li><span class="n">04</span><span class="t"><b>I'll Be Home For Christmas</b></span></li>
-    <li><span class="n">05</span><span class="t"><b>Christmas Song</b><i>(Chestnuts Roasting On An Open Fire)</i></span></li>
-    <li><span class="n">06</span><span class="t"><b>Silver Bells</b></span></li>
-  </ol>
+
+  <div class="player" id="player">
+    <div class="deck">
+      <div class="deck-scene">
+        <div class="disc-flip" id="discFlip">
+          <div class="disc-face disc-a">
+            <div class="disc-spin"><div class="dgrooves"></div><div class="dsheen"></div>
+              </div>
+            <div class="dlabel"><span class="dl-brand">Christmas Morning</span><span class="dl-side">Side A</span><span class="dl-cat">LP X26MAS</span><i class="dspindle"></i></div>
+          </div>
+          <div class="disc-face disc-b">
+            <div class="disc-spin"><div class="dgrooves"></div><div class="dsheen"></div>
+              </div>
+            <div class="dlabel alt"><span class="dl-brand">Christmas Morning</span><span class="dl-side">Side B</span><span class="dl-cat">LP X26MAS</span><i class="dspindle"></i></div>
+          </div>
+        </div>
+      </div>
+      <button class="flip-btn" id="flipBtn" type="button">Flip Record &rarr; Side B</button>
+    </div>
+
+    <div class="player-panel">
+      <div class="sides">
+        <div class="side side-a active" data-side="A">
+          <p class="side-title">Side A</p>
+          <ol class="ptracks">
+            <li><button type="button" class="ptrack" data-i="0"><span class="n">01</span><span class="t"><b>Christmas Day In the Morning</b><i>(I Saw Three Ships)</i></span><span class="dur">2:28</span></button></li>
+            <li><button type="button" class="ptrack" data-i="1"><span class="n">02</span><span class="t"><b>Wexford Carol</b><i>(Good People)</i></span><span class="dur">3:07</span></button></li>
+            <li><button type="button" class="ptrack" data-i="2"><span class="n">03</span><span class="t"><b>Welcome to Our World</b></span><span class="dur">2:29</span></button></li>
+          </ol>
+        </div>
+        <div class="side side-b" data-side="B">
+          <p class="side-title">Side B</p>
+          <ol class="ptracks">
+            <li><button type="button" class="ptrack" data-i="3"><span class="n">04</span><span class="t"><b>I'll Be Home For Christmas</b></span><span class="dur">2:41</span></button></li>
+            <li><button type="button" class="ptrack" data-i="4"><span class="n">05</span><span class="t"><b>Christmas Song</b><i>(Chestnuts Roasting On An Open Fire)</i></span><span class="dur">1:51</span></button></li>
+            <li><button type="button" class="ptrack" data-i="5"><span class="n">06</span><span class="t"><b>Silver Bells</b></span><span class="dur">1:46</span></button></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="now">
+        <p class="now-kicker"><span id="nowSide">Side A</span> &nbsp;&bull;&nbsp; Track <span id="nowNum">01</span></p>
+        <p class="now-title" id="nowTitle">Christmas Day In the Morning</p>
+      </div>
+
+      <div class="transport">
+        <button type="button" class="tbtn" id="prevBtn" aria-label="Previous track">&laquo;</button>
+        <button type="button" class="tbtn play" id="playBtn" aria-label="Play">&#9654;</button>
+        <button type="button" class="tbtn" id="nextBtn" aria-label="Next track">&raquo;</button>
+        <span class="time" id="curTime">0:00</span>
+        <input type="range" class="seek" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+        <span class="time" id="totTime">2:28</span>
+        <button type="button" class="tbtn mute" id="muteBtn" aria-label="Mute">&#128266;</button>
+        <input type="range" class="vol" id="vol" min="0" max="1" value="1" step="0.01" aria-label="Volume">
+      </div>
+
+      <div class="endside" id="endSide" hidden>
+        <p id="endMsg">End of Side A. Flip the record for Side B.</p>
+        <button type="button" class="btn" id="endFlipBtn">Flip &amp; Play Side B &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
 </section>
 
 <section id="liner" class="section liner">
@@ -128,6 +184,29 @@
   </div>
 </section>
 
+<section id="carousel" class="section carousel-section">
+  <div class="section-head">
+    <p class="eyebrow">The Artwork &nbsp;&bull;&nbsp; Carousel Trio</p>
+    <h2>Front, Back &amp; Spread</h2>
+  </div>
+  <div class="carousel" id="carouselBox" tabindex="0" aria-roledescription="carousel" aria-label="Christmas Morning artwork trio">
+    <button type="button" class="car-arrow car-prev" id="carPrev" aria-label="Previous image">&lsaquo;</button>
+    <div class="car-viewport">
+      <div class="car-track" id="carTrack">
+        <figure class="car-slide"><img src="assets/carousel-front.jpg" width="1800" height="1800" alt="Christmas Morning front cover: cream sleeve with Chase Arrington in a Santa hat and green bow tie" loading="lazy"><figcaption>Front cover</figcaption></figure>
+        <figure class="car-slide"><img src="assets/carousel-back.jpg" width="1800" height="1800" alt="Christmas Morning back cover: crimson with tracklist, session photos, liner notes, and credits" loading="lazy"><figcaption>Back cover</figcaption></figure>
+        <figure class="car-slide"><img src="assets/carousel-spread.jpg" width="1800" height="1800" alt="Christmas Morning spread: front sleeve, green vinyl, and crimson back cover inside a green frame" loading="lazy"><figcaption>The spread</figcaption></figure>
+      </div>
+    </div>
+    <button type="button" class="car-arrow car-next" id="carNext" aria-label="Next image">&rsaquo;</button>
+    <div class="car-dots" id="carDots" role="tablist">
+      <button type="button" class="car-dot active" aria-label="Front cover"></button>
+      <button type="button" class="car-dot" aria-label="Back cover"></button>
+      <button type="button" class="car-dot" aria-label="The spread"></button>
+    </div>
+  </div>
+</section>
+
 <section id="credits" class="section credits">
   <div class="section-head">
     <p class="eyebrow">STEREO &nbsp;•&nbsp; Sound by Arrington Media</p>
@@ -162,5 +241,7 @@
   <p>© 2026 The Arrington Group LLC &nbsp;•&nbsp; Dallas, TX &nbsp;•&nbsp; chasearrington.com</p>
 </footer>
 
+<script src="player.js"></script>
+<script src="carousel.js"></script>
 </body>
 </html>
