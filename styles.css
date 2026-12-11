@@ -242,3 +242,54 @@ footer p:last-child{font-family:var(--sans);font-size:.74rem;letter-spacing:.14e
 .car-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--crimson);background:transparent;cursor:pointer;padding:0}
 .car-dot.active{background:var(--crimson)}
 @media (max-width:640px){.carousel{padding:0 0 0}.car-arrow{top:auto;bottom:-6px;transform:none;width:42px;height:42px}.car-prev{left:8px}.car-next{right:8px}.car-dots{margin-top:18px}}
+
+/* ===== Hero actions ===== */
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.btn-ghost{background:transparent;color:var(--crimson);border:1.5px solid var(--crimson);padding:12.5px 22px}
+.btn-ghost:hover{background:var(--crimson);color:var(--cream)}
+.btn.btn-ghost{border:1.5px solid var(--crimson)}
+.hero .btn{border:1.5px solid var(--crimson)}
+
+/* ===== Own / Name your price ===== */
+.own-section{max-width:1100px}
+.own-card{background:var(--cream-d);border:1px solid rgba(26,24,22,.18);padding:clamp(24px,4vw,56px);position:relative;box-shadow:0 30px 60px -30px rgba(26,24,22,.5)}
+.own-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);opacity:.6;pointer-events:none}
+.own-card .section-head{margin-bottom:28px}
+.own-sub{font-size:1.2rem;font-style:italic;color:#3a3530;margin-top:8px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.tier{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:#fffdf9;border:1.5px solid rgba(26,24,22,.2);padding:20px 18px;cursor:pointer;font:inherit;color:inherit;transition:.2s}
+.tier:hover{border-color:var(--crimson);transform:translateY(-2px)}
+.tier.selected{border-color:var(--crimson);background:var(--crimson);color:var(--cream);box-shadow:0 14px 26px -14px rgba(88,11,14,.7)}
+.tier-amt{font-family:var(--display);font-weight:900;font-size:2.1rem;line-height:1;color:var(--crimson)}
+.tier.selected .tier-amt{color:var(--cream)}
+.tier-name{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--pine)}
+.tier.selected .tier-name{color:var(--gold)}
+.tier-desc{font-size:1rem;line-height:1.4;opacity:.85;margin-top:6px}
+.custom{margin-top:24px;position:relative}
+.custom label{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.custom-field{display:flex;align-items:center;background:#fffdf9;border:1.5px solid rgba(26,24,22,.3);max-width:420px}
+.custom-field span{font-family:var(--display);font-weight:700;font-size:1.5rem;padding:0 4px 0 16px;color:var(--crimson)}
+.custom-field input{flex:1;border:0;background:transparent;font-family:var(--serif);font-size:1.3rem;padding:12px 12px 12px 4px;color:var(--ink);outline:none;width:100%}
+.custom-field:focus-within{border-color:var(--crimson)}
+.custom-hint{font-style:italic;opacity:.7;margin-top:6px;font-size:1.05rem}
+.own-cta{display:block;margin:26px auto 0;border:0;cursor:pointer;font-family:var(--sans);font-size:.85rem;padding:17px 34px;position:relative}
+.own-cta:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.own-note{margin-top:22px;padding:20px 22px;background:var(--cream);border:1px solid var(--pine);border-left:4px solid var(--pine);position:relative}
+.own-note[hidden]{display:none}
+.own-note p{font-size:1.15rem}
+.own-note a{color:var(--crimson)}
+.own-note-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mini-btn{font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border:1px solid var(--pine);background:transparent;color:var(--pine);padding:9px 14px;cursor:pointer;text-decoration:none}
+.mini-btn:hover{background:var(--pine);color:var(--cream)}
+.copy-status{font-family:var(--sans);font-size:.75rem;color:var(--pine)}
+
+/* ===== More from Chase ===== */
+.more{margin:0 0 18px;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.more a{color:var(--cream-d);text-decoration:none;border-bottom:1px solid rgba(237,230,214,.35)}
+.more a:hover{color:var(--gold)}
+.more span{margin:0 10px;color:var(--gold)}
+@media (max-width:900px){.tiers{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.tiers{grid-template-columns:1fr}}
+
+.hero-avail{font-size:1.05rem;margin-top:16px;opacity:.8}
+.hero-avail a{color:var(--crimson)}

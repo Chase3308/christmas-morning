@@ -28,7 +28,8 @@
 <header class="topbar">
   <a class="mark" href="#top">Arrington <i>Media</i> <span>Records</span></a>
   <nav>
-    <a href="#tracklist">Tracklist</a>
+    <a href="#tracklist">Listen</a>
+    <a href="#own">Own It</a>
     <a href="#liner">Liner Notes</a>
     <a href="#credits">Credits</a>
     <a href="#promise">The Promise</a>
@@ -45,15 +46,11 @@
     <p class="meta-line">6 Tracks &nbsp;•&nbsp; One Room &nbsp;•&nbsp; Two Hours &nbsp;•&nbsp; Zero AI</p>
     <p class="lede">Six Christmas songs, played live in one room, pitched low like waking up and humming in the morning. Casual, laid back, a little meditative.</p>
 
-    <div class="callout" role="note">
-      <p class="callout-title">Streaming &amp; Vinyl Updates</p>
-      <ul class="pills">
-        <li>Coming Soon to Spotify</li>
-        <li>Apple Music</li>
-        <li>YouTube</li>
-      </ul>
-      <a class="btn" href="https://www.instagram.com/lifebychase/" target="_blank" rel="noopener">Follow @lifebychase on Instagram &rarr;</a>
+    <div class="hero-actions">
+      <a class="btn" id="heroListen" href="#tracklist">&#9654;&nbsp; Listen Now</a>
+      <a class="btn btn-ghost" href="#own">Own the Record</a>
     </div>
+    <p class="hero-avail">Listen to all six songs right here, free. Streaming links coming soon. Follow <a href="https://www.instagram.com/lifebychase/" target="_blank" rel="noopener">@lifebychase</a> for updates.</p>
   </div>
 
   <figure class="hero-art">
@@ -140,6 +137,53 @@
   <audio id="audio" preload="metadata"></audio>
 </section>
 
+
+<section id="own" class="section own-section">
+  <div class="own-card">
+    <div class="section-head">
+      <p class="eyebrow">Name Your Price &nbsp;&bull;&nbsp; Digital Edition</p>
+      <h2>Own Christmas Morning</h2>
+      <p class="own-sub">Pay what you want. Pick a suggestion or enter any amount you'd like, with no ceiling.</p>
+    </div>
+
+    <div class="tiers" role="radiogroup" aria-label="Suggested amounts">
+      <button type="button" class="tier" role="radio" aria-checked="false" data-amt="25">
+        <span class="tier-amt">$25</span><span class="tier-name">Digital Pack</span>
+        <span class="tier-desc">Lossless WAV + 320 kbps MP3, 16mm session film, printable liner notes</span>
+      </button>
+      <button type="button" class="tier" role="radio" aria-checked="false" data-amt="100">
+        <span class="tier-amt">$100</span><span class="tier-name">Patron</span>
+        <span class="tier-desc">Digital Pack + your name in the permanent film &amp; liner-note credits</span>
+      </button>
+      <button type="button" class="tier" role="radio" aria-checked="false" data-amt="250">
+        <span class="tier-amt">$250</span><span class="tier-name">Founding Patron</span>
+        <span class="tier-desc">Everything above + personal handwritten note from Chase</span>
+      </button>
+      <button type="button" class="tier" role="radio" aria-checked="false" data-amt="500">
+        <span class="tier-amt">$500</span><span class="tier-name">Corporate Gift Pack</span>
+        <span class="tier-desc">25 digital gift codes + printable holiday card for your team or clients</span>
+      </button>
+    </div>
+
+    <div class="custom">
+      <label for="customAmt">Or enter any amount you'd like</label>
+      <div class="custom-field"><span>$</span><input type="number" id="customAmt" inputmode="decimal" min="1" step="1" placeholder="50, 1,000, whatever feels right"></div>
+      <p class="custom-hint">$50, $1,000, whatever feels right.</p>
+    </div>
+
+    <button type="button" class="btn own-cta" id="ownCta" disabled>Choose an amount</button>
+
+    <div class="own-note" id="ownNote" hidden role="status">
+      <p>Direct checkout opens momentarily. Text or DM <a href="https://www.instagram.com/lifebychase/" target="_blank" rel="noopener">@lifebychase</a> with your chosen amount (<b id="noteAmt">$___</b>) and Chase will send your download link right away.</p>
+      <div class="own-note-actions">
+        <button type="button" class="mini-btn" id="copyDm">Copy a DM message</button>
+        <a class="mini-btn" href="https://www.instagram.com/lifebychase/" target="_blank" rel="noopener">Open @lifebychase on Instagram &rarr;</a>
+        <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="liner" class="section liner">
   <div class="liner-card">
     <div class="section-head light">
@@ -166,7 +210,7 @@
 <section id="photos" class="section photos">
   <div class="section-head">
     <p class="eyebrow">The Artwork</p>
-    <h2>The Record, Up Close</h2>
+    <h2>The Artwork, Up Close</h2>
   </div>
   <div class="gallery">
     <figure class="print print-wide">
@@ -238,10 +282,77 @@
 
 <footer>
   <p class="foot-mark">Christmas <i>Morning</i></p>
+  <p class="more">First release in the SCOUT Publishing Co. &amp; Arrington Media family <span>&bull;</span> follow <a href="https://www.instagram.com/lifebychase/" target="_blank" rel="noopener">@lifebychase</a> for what's next</p>
   <p>© 2026 The Arrington Group LLC &nbsp;•&nbsp; Dallas, TX &nbsp;•&nbsp; chasearrington.com</p>
 </footer>
 
 <script src="player.js"></script>
 <script src="carousel.js"></script>
+
+<script>
+(function () {
+  var CHECKOUT_URL = ""; // Paste Chase's Stripe "Customer chooses what to pay" Payment Link or Bandcamp URL here.
+
+  var tiers = Array.prototype.slice.call(document.querySelectorAll('.tier'));
+  var custom = document.getElementById('customAmt');
+  var cta = document.getElementById('ownCta');
+  var note = document.getElementById('ownNote');
+  var noteAmt = document.getElementById('noteAmt');
+  var amount = null;
+
+  function money(n) { return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function render() {
+    tiers.forEach(function (t) {
+      var on = amount !== null && +t.getAttribute('data-amt') === amount && custom.value === '';
+      t.classList.toggle('selected', on);
+      t.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (amount === null) { cta.disabled = true; cta.textContent = 'Choose an amount'; return; }
+    cta.disabled = false;
+    var suggested = [25, 100, 250, 500].indexOf(amount) !== -1 && custom.value === '';
+    cta.textContent = (suggested ? 'Own Christmas Morning \u2014 ' : 'Support with ') + money(amount);
+    if (!note.hidden) noteAmt.textContent = money(amount);
+  }
+  tiers.forEach(function (t) {
+    t.addEventListener('click', function () { custom.value = ''; amount = +t.getAttribute('data-amt'); render(); });
+  });
+  custom.addEventListener('input', function () {
+    var v = parseFloat(custom.value);
+    amount = isFinite(v) && v > 0 ? v : null;
+    render();
+  });
+  cta.addEventListener('click', function () {
+    if (amount === null) return;
+    if (CHECKOUT_URL) {
+      var sep = CHECKOUT_URL.indexOf('?') === -1 ? '?' : '&';
+      window.open(CHECKOUT_URL, '_blank', 'noopener');
+      return;
+    }
+    note.hidden = false;
+    noteAmt.textContent = money(amount);
+    note.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  document.getElementById('copyDm').addEventListener('click', function () {
+    var msg = "Hi Chase! I'd love to own Christmas Morning. My chosen amount is " + money(amount) + ".";
+    var status = document.getElementById('copyStatus');
+    function done() { status.textContent = 'Copied. Paste it in your DM.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, function () { status.textContent = msg; });
+    else status.textContent = msg;
+  });
+
+  // Hero "Listen Now": scroll to the player and start Side A.
+  var listen = document.getElementById('heroListen');
+  if (listen) listen.addEventListener('click', function (e) {
+    e.preventDefault();
+    var p = document.getElementById('player');
+    p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var audio = document.getElementById('audio');
+    var play = document.getElementById('playBtn');
+    if (audio && audio.paused && play) play.click();
+    if (play) play.focus({ preventScroll: true });
+  });
+  render();
+})();
+</script>
 </body>
 </html>
